@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#101522">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Breakout">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Breakout Arcade</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101522;--panel:#1a2335;--cyan:#5ee7f5;--text:#f4f7ff;--muted:#a9b5ca}
+    *{box-sizing:border-box} html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;touch-action:none}
+    body{display:flex;align-items:center;justify-content:center;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom)}
+    #app{width:min(100%,520px);height:100%;max-height:900px;display:flex;flex-direction:column;gap:10px;padding:8px 0}
+    header{display:flex;align-items:center;justify-content:space-between;padding:4px 3px}
+    h1{font-size:20px;letter-spacing:.08em;margin:0;font-weight:900}
+    .stats{display:flex;gap:8px}.stat{background:var(--panel);border:1px solid #2b3850;border-radius:12px;padding:7px 10px;text-align:center;min-width:66px}
+    .stat small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em}.stat b{font-size:16px;font-variant-numeric:tabular-nums}
+    #stage{position:relative;flex:1;min-height:0;border:1px solid #2b3850;border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#1d2c49,#0b1020 70%)}
+    canvas{display:block;width:100%;height:100%;touch-action:none}
+    #overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:#080d18bb;backdrop-filter:blur(5px)}
+    #overlay.hidden{display:none}.dialog{max-width:290px}.dialog h2{font-size:28px;margin:0 0 8px}.dialog p{color:var(--muted);line-height:1.45;margin:0 0 18px}
+    button{border:0;border-radius:14px;background:var(--cyan);color:#07121c;font-weight:800;font-size:16px;padding:13px 22px;min-height:48px}
+    .hint{font-size:12px;color:var(--muted);text-align:center;padding:0 8px 4px}
+    footer{display:flex;justify-content:center;gap:10px}
+    footer button{background:#202b40;color:var(--text);border:1px solid #33425d;font-size:13px;padding:9px 15px;min-height:40px}
+  </style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>BREAKOUT</h1>
+    <div class="stats">
+      <div class="stat"><small>Puntos</small><b id="score">0</b></div>
+      <div class="stat"><small>Vidas</small><b id="lives">3</b></div>
+      <div class="stat"><small>Nivel</small><b id="level">1</b></div>
+    </div>
+  </header>
+  <main id="stage">
+    <canvas id="game"></canvas>
+    <div id="overlay">
+      <div class="dialog">
+        <h2 id="messageTitle">Breakout</h2>
+        <p id="messageText">Rompe todos los bloques. Mueve la plataforma con el dedo y evita que la bola caiga.</p>
+        <button id="mainButton">Jugar</button>
+      </div>
+    </div>
+  </main>
+  <div class="hint">Desliza el dedo para mover la plataforma · Toca para lanzar</div>
+  <footer>
+    <button id="pauseButton">Pausar</button>
+    <button id="soundButton">Sonido: sí</button>
+    <button id="restartButton">Reiniciar</button>
+  </footer>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
